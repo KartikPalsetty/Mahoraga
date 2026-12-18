@@ -1,0 +1,17 @@
+numpy
+pandas
+scipy
+scikit-learn
+torch
+optuna
+transformers
+datasets
+gymnasium
+stable-baselines3
+fpdf2
+wandb
+fastapi
+pydantic
+uvicorn
+pyngrok
+nest_asyncio
