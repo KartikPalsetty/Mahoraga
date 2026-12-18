@@ -1,0 +1,11 @@
+flowchart TB
+    S["Optional random search"] --> F["adapter.fit"]
+    F --> E["Evaluate train + val"]
+    E --> G["DiagnosticEngine.diagnose"]
+    G --> K["Keep best adapter"]
+    K --> Q{"Stop condition met?"}
+    Q -->|"no"| SR["StrategyEngine.recommend"]
+    SR --> AP["Apply top fix"]
+    AP -->|"next iteration"| F
+    Q -->|"yes"| X["analyze_errors"]
+    X --> FR["Final summary"]

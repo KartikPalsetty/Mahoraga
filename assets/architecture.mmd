@@ -1,0 +1,40 @@
+flowchart TB
+    subgraph inputs["Inputs"]
+        direction LR
+        D["Train / val / test arrays"]
+        C["MahoragaConfig"]
+    end
+    subgraph tuning["Search before the loop"]
+        direction LR
+        BT["BayesianTuningEngine"]
+        TE["TuningEngine"]
+    end
+    subgraph core["Mahoraga orchestrator"]
+        direction LR
+        M["Mahoraga.run"] --> PE["PerformanceEvaluator"]
+        PE --> DE["DiagnosticEngine"]
+        DE --> SE["StrategyEngine"]
+        SE -->|"apply fix"| M
+    end
+    subgraph adapters["ModelAdapter"]
+        direction LR
+        SK["SklearnAdapter"]
+        PT["PyTorchAdapter"]
+    end
+    subgraph side["Domain modules"]
+        direction LR
+        NLP["NLPTransformerAdapter"]
+        RL["RLAdapter + RLMonitor"]
+        DD["DriftDetector"]
+    end
+    subgraph outputs["Reporting and serving"]
+        direction LR
+        PDF["MahoragaPDFReport"]
+        WB["WandBReporter"]
+        API["FastAPI app"]
+    end
+    inputs --> core
+    tuning -->|"best params"| core
+    core <-->|"fit / predict"| adapters
+    core --> outputs
+    DD -->|"drift report"| PDF
